@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python src/pipelines/training_pipeline.py
+    deps:
+    - path: src/models/architectures/cnn.py
+      hash: md5
+      md5: 74d044f623003f829f0c5de3c0f39f78
+      size: 2277
+    - path: src/pipelines/training_pipeline.py
+      hash: md5
+      md5: 5d12dbe4a573047dc4fff618e337f090
+      size: 3865
+    params:
+      params.yaml:
+        training.epochs: 5
+        training.learning_rate: 0.001
+    outs:
+    - path: models/model.pth
+      hash: md5
+      md5: 069b775d5ee093020f3b249d00386ee1
+      size: 1007113
