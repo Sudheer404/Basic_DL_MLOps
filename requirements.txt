@@ -1,0 +1,9 @@
+torch
+torchvision
+fastapi
+uvicorn
+mlflow
+dvc
+pyyaml
+pydantic
+pytest
