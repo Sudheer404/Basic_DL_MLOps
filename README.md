@@ -1,4 +1,4 @@
-🎯 Project Goal
+# 🎯 Project Goal
 The primary goal of this project is to bridge the gap between experimental Data Science and real-world Software Engineering.
 
 If you have ever trained a model in a Jupyter Notebook and wondered, "How do I actually get this onto a server so people can use it?" — this project is the answer.
@@ -15,7 +15,7 @@ By following this guide, you will build a Production-Grade Deep Learning Pipelin
 
 5. Packages the entire system into an isolated environment using Docker.
 
-📋 Prerequisites
+# 📋 Prerequisites
 Before diving in, ensure you have the following tools installed on your system.
 
 1. Python (3.10 or newer): The core programming language for our pipeline.
@@ -26,7 +26,7 @@ Before diving in, ensure you have the following tools installed on your system.
 
 4. Code Editor: A professional IDE like PyCharm or VS Code (highly recommended for managing the integrated terminal and file structures).
 
-🛠️ Setup Instructions
+# 🛠️ Setup Instructions
 Follow these steps carefully to establish your local development environment without interfering with your computer's global settings.
 
 1. Prepare Your Workspace
@@ -39,7 +39,7 @@ cd Basic_DL_MLOps_project1
 A virtual environment acts as an isolated bubble for this project, ensuring our specific library versions don't conflict with other Python projects on your computer.
 
 Bash
-# Create the environment (we will name it 'venv')
+Create the environment (we will name it 'venv')
 python -m venv venv
 
 3. Activate the Virtual Environment
@@ -61,42 +61,43 @@ With the environment activated, install all the required Python libraries (PyTor
 Bash
 pip install -r requirements.txt
 
-🛠️ Step-by-Step Setup & Execution
+# 🛠️ Step-by-Step Setup & Execution
 Step 1: Clone the Repository & Setup Environment
 First, we need to create an isolated Python environment so our project dependencies don't interfere with your system.
 
 Bash
-# 1. Navigate to your project folder
+1. Navigate to your project folder
 cd Basic_DL_MLOps_project1
 
-# 2. Create a virtual environment named 'venv'
+2. Create a virtual environment named 'venv'
 python -m venv venv
 
-# 3. Activate the virtual environment
-# On Windows:
+3. Activate the virtual environment
+On Windows:
 venv\\Scripts\\activate
-# On macOS/Linux:
+
+On macOS/Linux:
 source venv/bin/activate
 
-# 4. Install required libraries
+4. Install required libraries
 pip install -r requirements.txt
 Step 2: Initialize Version Control & Tracking
 We use Git to track our code (small files) and DVC to track our models/data (large files).
 
 Bash
-# 1. Initialize Git
+1. Initialize Git
 git init
 
-# 2. Initialize DVC
+2. Initialize DVC
 dvc init
 
-# 3. Commit the initial DVC setup to Git
+3. Commit the initial DVC setup to Git
 git commit -m "Initialize DVC"
 Step 3: Train the Model (DVC & MLflow)
 Instead of running the Python script directly, we use DVC. DVC will read dvc.yaml, run the training script, save the model, and track the output.
 
 Bash
-# 1. Run the DVC pipeline
+1. Run the DVC pipeline
 dvc repro
 What happens? The script trains the model, MLflow tracks the loss metrics, and a new models/model.pth file is generated.
 
@@ -113,7 +114,7 @@ Step 4: Serve the Model Locally (FastAPI)
 Now let's test if our trained model can accept requests via a web API.
 
 Bash
-# 1. Start the API server
+1. Start the API server
 uvicorn api.main:app --reload
 How to test: Open your browser and go to http://localhost:8000/docs. Click POST /predict, upload an image, and click "Execute" to get a prediction!
 
@@ -121,15 +122,15 @@ Step 5: Containerize the Application (Docker)
 Finally, we package the app so it can run on any server in the world without setup.
 
 Bash
-# 1. Build the Docker Image (Make sure Docker Desktop is running!)
-# The '.' at the end is required!
+1. Build the Docker Image (Make sure Docker Desktop is running!)
+The '.' at the end is required!
 docker build -t dl-mlops-api -f docker/Dockerfile .
 
-# 2. Run the Docker Container
+2. Run the Docker Container
 docker run -p 8000:8000 dl-mlops-api
 Success! Your API is now running securely inside a Docker container. You can test it again at http://localhost:8000/docs.
 
-🐛 Common Debugging Tips
+# 🐛 Common Debugging Tips
 FileNotFoundError: params.yaml: Ensure you are running your terminal commands from the root directory (Basic_DL_MLOps_project1/), not from inside the src/ folder.
 
 ModuleNotFoundError: No module named 'src': Make sure your training_pipeline.py includes the sys.path.append logic to find the project root dynamically.
