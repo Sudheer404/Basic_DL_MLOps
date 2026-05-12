@@ -1,0 +1,25 @@
+# A Dockerfile is like a recipe for a virtual computer.
+# It packages our API code with all its dependencies so it runs exactly the same way on any machine.
+
+# 1. Base Image: Start with a lightweight version of Linux that has Python 3.10 pre-installed.
+FROM python:3.10-slim
+
+# 2. Working Directory: Create a folder inside the container named /app and move inside it.
+WORKDIR /app
+
+# 3. Dependencies: Copy just the requirements file first.
+COPY requirements.txt .
+
+# Install the Python packages listed in requirements.txt without storing unnecessary cache files.
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 4. Source Code: Copy all files from our local project folder into the container's /app folder.
+COPY . .
+
+# 5. Port: Document that this container will route traffic through port 8000.
+EXPOSE 8000
+
+# 6. Command: The default command to run when the container starts.
+# Uvicorn is the server that runs our FastAPI app (located in api/main.py, named 'app').
+# host 0.0.0.0 makes the server accessible outside the container.
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

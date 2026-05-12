@@ -1,0 +1,23 @@
+artifact_path: file:///D:/Building_Deep_Learning_MLOps/Basic_DL_MLOps_project1/mlruns/1/models/m-0a2f926056bb4920a289834dac4d0cd4/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.12.3
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.11.0+cpu
+mlflow_version: 3.12.0
+model_id: m-0a2f926056bb4920a289834dac4d0cd4
+model_size_bytes: 1008741
+model_uuid: m-0a2f926056bb4920a289834dac4d0cd4
+prompts: null
+run_id: a54d9aa3775e470780ebd27baf74650d
+utc_time_created: '2026-05-07 17:09:20.359890'

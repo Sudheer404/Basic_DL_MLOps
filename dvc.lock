@@ -13,10 +13,10 @@ stages:
       size: 3865
     params:
       params.yaml:
-        training.epochs: 5
-        training.learning_rate: 0.001
+        training.epochs: 6
+        training.learning_rate: 0.002
     outs:
     - path: models/model.pth
       hash: md5
-      md5: 069b775d5ee093020f3b249d00386ee1
-      size: 1007113
+      md5: c779ca084166aa6230a578d67a752b93
+      size: 1809993

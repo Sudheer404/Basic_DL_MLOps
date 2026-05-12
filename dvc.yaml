@@ -1,0 +1,22 @@
+# This file tells Data Version Control (DVC) how our pipeline is structured.
+# It defines steps (stages), what files they depend on (deps), and what files they output (outs).
+# If a dependency hasn't changed, DVC is smart enough to skip the stage!
+
+stages:
+  train:
+    # The terminal command to run this stage
+    cmd: python src/pipelines/training_pipeline.py
+    
+    # Dependencies: If any of these files change, DVC will re-run the training script.
+    deps:
+      - src/pipelines/training_pipeline.py
+      - src/models/architectures/cnn.py
+      
+    # Parameters: If these specific variables in params.yaml change, DVC will re-run training.
+    params:
+      - training.learning_rate
+      - training.epochs
+      
+    # Outputs: DVC will track this generated file and version it alongside our Git code.
+    outs:
+      - models/model.pth
